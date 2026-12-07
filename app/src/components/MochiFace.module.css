@@ -1,0 +1,77 @@
+.root {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.face {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 77%;
+  aspect-ratio: 1 / 0.63;
+  transform: translate(-50%, -50%);
+}
+
+.eye,
+.mouth {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f1fffc 0%, #c5fff4 60%, #89f8df 100%);
+  box-shadow:
+    0 0 7px rgba(84, 255, 220, 0.53),
+    0 0 22px rgba(77, 255, 220, 0.27);
+  transition: height 88ms ease-out, width 140ms ease, top 180ms ease;
+  will-change: height;
+}
+
+.pill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+}
+
+.smileEye {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: auto;
+  transform: translateY(-50%);
+  overflow: visible;
+}
+
+.mouth {
+  transform: translate(-50%, -50%);
+  transition: height 58ms ease-out, width 120ms ease;
+  overflow: hidden;
+}
+
+.hole {
+  position: absolute;
+  inset: 23%;
+  border-radius: 999px;
+  background: #000;
+}
+
+.curvedMouth {
+  position: absolute;
+  left: 50%;
+  top: 70%;
+  width: 24%;
+  height: auto;
+  transform: translateX(-50%);
+  overflow: visible;
+}
