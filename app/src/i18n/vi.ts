@@ -13,6 +13,7 @@ export const vi = {
   "button.retry": "Thử lại",
   "button.autoStart": "Bắt đầu",
   "button.stop": "■",
+  "button.stopAria": "Dừng hội thoại",
   "button.settings": "⚙︎",
 
   "mode.manual": "Thủ công",
@@ -27,6 +28,7 @@ export const vi = {
   "window.closeMessage": "Cửa sổ sẽ đóng lại, bạn mở lại bất cứ lúc nào.",
   "window.closeConfirm": "Đóng",
   "window.closeStay": "Ở lại",
+  "window.reopen": "Mở Đào",
 
   "caption.waiting": "Bấm để nói hoặc nhập tin nhắn…",
   "caption.typeHere": "Nhập tin nhắn cho Đào",

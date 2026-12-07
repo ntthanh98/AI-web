@@ -1,5 +1,7 @@
 import type { Action, State } from "./types";
 
+export type { Action, State } from "./types";
+
 export const initialState: State = {
   phase: "idle",
   emotion: "neutral",

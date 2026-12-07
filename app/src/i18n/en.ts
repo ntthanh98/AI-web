@@ -15,6 +15,7 @@ export const en: Dict = {
   "button.retry": "Retry",
   "button.autoStart": "Start",
   "button.stop": "■",
+  "button.stopAria": "Stop conversation",
   "button.settings": "⚙︎",
 
   "mode.manual": "Manual",
@@ -29,6 +30,7 @@ export const en: Dict = {
   "window.closeMessage": "The window will close. You can open it again anytime.",
   "window.closeConfirm": "Close",
   "window.closeStay": "Stay",
+  "window.reopen": "Open Đào",
 
   "caption.waiting": "Tap to talk or type a message…",
   "caption.typeHere": "Type a message to Đào",

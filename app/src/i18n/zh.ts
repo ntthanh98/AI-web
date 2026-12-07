@@ -15,6 +15,7 @@ export const zh: Dict = {
   "button.retry": "重试",
   "button.autoStart": "开始",
   "button.stop": "■",
+  "button.stopAria": "停止对话",
   "button.settings": "⚙︎",
 
   "mode.manual": "手动",
@@ -29,6 +30,7 @@ export const zh: Dict = {
   "window.closeMessage": "窗口将关闭，你随时可以重新打开。",
   "window.closeConfirm": "关闭",
   "window.closeStay": "留下",
+  "window.reopen": "打开 Đào",
 
   "caption.waiting": "点按说话，或输入消息…",
   "caption.typeHere": "给 Đào 输入消息",

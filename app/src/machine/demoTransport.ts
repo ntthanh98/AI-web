@@ -1,6 +1,8 @@
 import { clampCaption, pickReply, randomEmotion } from "./replies";
 import type { AssistantTransport, DemoTransportOptions, TransportEvent } from "./transport";
 
+export type { TransportEvent } from "./transport";
+
 const SPEED_FACTOR = { fast: 0.65, normal: 1, slow: 1.5 } as const;
 
 const LISTENING_MS = 2200;
