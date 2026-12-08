@@ -102,4 +102,18 @@ describe("MochiWindow", () => {
     fireEvent.click(reopen);
     expect(screen.getByTestId("mochi-window")).toBeInTheDocument();
   });
+
+  it("can be driven from the keyboard", () => {
+    render(<Harness />);
+    const button = screen.getByRole("button", { name: "Bấm để nói" });
+
+    fireEvent.keyDown(button, { key: "Enter" });
+    expect(screen.getByText("Đang nghe…")).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: "/" });
+    expect(screen.getByPlaceholderText("Nhập tin nhắn…")).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByPlaceholderText("Nhập tin nhắn…")).toBeNull();
+  });
 });

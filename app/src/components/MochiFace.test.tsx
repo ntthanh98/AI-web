@@ -66,4 +66,17 @@ describe("MochiFace", () => {
     });
     expect(screen.getByTestId("mochi-face")).toHaveAttribute("data-expression", "listening");
   });
+
+  it("draws the idle mouth line and no smile arcs", () => {
+    render(<MochiFace {...baseProps} />);
+    expect(screen.getByTestId("mouth")).toBeInTheDocument();
+    expect(screen.queryByTestId("smile-eye")).toBeNull();
+  });
+
+  it("draws smile arcs instead of pill eyes", () => {
+    render(<MochiFace {...baseProps} previewFace="happy" />);
+    expect(screen.getAllByTestId("smile-eye")).toHaveLength(2);
+    expect(screen.queryByTestId("mouth")).toBeNull();
+    expect(screen.getByTestId("curved-mouth")).toBeInTheDocument();
+  });
 });

@@ -160,7 +160,7 @@ export function clampCaption(text: string, max = 120): string {
   return `${text.slice(0, max - 1).trimEnd()}…`;
 }
 
-export const DEMO_EMOTIONS = ["neutral", "happy", "laughing", "thinking", "shy"] as const;
+export const DEMO_EMOTIONS = ["neutral", "happy", "laughing", "shy"] as const;
 
 export function randomEmotion(rng: () => number = Math.random): string {
   const index = Math.min(DEMO_EMOTIONS.length - 1, Math.floor(rng() * DEMO_EMOTIONS.length));

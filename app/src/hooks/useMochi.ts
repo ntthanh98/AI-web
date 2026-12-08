@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useReducer, useRef } from "react";
+import { useCallback, useEffect, useMemo, useReducer, useRef } from "react";
 import { createDemoTransport } from "../machine/demoTransport";
 import { initialState, reducer } from "../machine/machine";
 import type { AssistantTransport } from "../machine/transport";
@@ -81,27 +81,30 @@ export function useMochi(locale: Locale) {
     transport.current?.abort();
   }, []);
 
-  const actions = {
-    talk,
-    finishTalk,
-    submitText,
-    abort,
-    retry: () => dispatch({ type: "retry" }),
-    toggleMode: () => dispatch({ type: "toggle_mode" }),
-    toggleSettings: () => dispatch({ type: "toggle_settings" }),
-    setSettings: (open: boolean) => dispatch({ type: "set_settings", open }),
-    openInput: (open: boolean) => dispatch({ type: "set_input", open }),
-    toggleInput: () => dispatch({ type: "toggle_input" }),
-    setMini: (mini: boolean) => dispatch({ type: "set_mini", mini }),
-    togglePin: () => dispatch({ type: "toggle_pin" }),
-    previewFace: (face: Face | null) => dispatch({ type: "preview_face", face }),
-    setParticles: (on: boolean) => dispatch({ type: "set_particles", on }),
-    setSpeed: (speed: Speed) => dispatch({ type: "set_speed", speed }),
-    setConnection: (next: Connection) => {
-      if (next === "offline") transport.current?.abort();
-      dispatch({ type: "set_connection", connection: next });
-    },
-  };
+  const actions = useMemo(
+    () => ({
+      talk,
+      finishTalk,
+      submitText,
+      abort,
+      retry: () => dispatch({ type: "retry" }),
+      toggleMode: () => dispatch({ type: "toggle_mode" }),
+      toggleSettings: () => dispatch({ type: "toggle_settings" }),
+      setSettings: (open: boolean) => dispatch({ type: "set_settings", open }),
+      openInput: (open: boolean) => dispatch({ type: "set_input", open }),
+      toggleInput: () => dispatch({ type: "toggle_input" }),
+      setMini: (mini: boolean) => dispatch({ type: "set_mini", mini }),
+      togglePin: () => dispatch({ type: "toggle_pin" }),
+      previewFace: (face: Face | null) => dispatch({ type: "preview_face", face }),
+      setParticles: (on: boolean) => dispatch({ type: "set_particles", on }),
+      setSpeed: (speed: Speed) => dispatch({ type: "set_speed", speed }),
+      setConnection: (next: Connection) => {
+        if (next === "offline") transport.current?.abort();
+        dispatch({ type: "set_connection", connection: next });
+      },
+    }),
+    [talk, finishTalk, submitText, abort],
+  );
 
   return { state, actions };
 }

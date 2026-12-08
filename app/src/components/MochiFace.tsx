@@ -40,7 +40,10 @@ export function MochiFace({
   }, [phase]);
 
   useEffect(() => {
-    if (reducedMotion || talking || previewFace || phase === "offline") return;
+    if (reducedMotion || talking || previewFace || phase === "offline") {
+      setBlink(false);
+      return;
+    }
     let closed = 0;
     let open = 0;
     let cancelled = false;
@@ -68,13 +71,14 @@ export function MochiFace({
   const eyeWidth = expression === "listening" || expression === "surprised" ? 27 : 24;
 
   const mouthWidth = dot ? 5.7 : openMouth ? 16 : expression === "sleepy" || expression === "thinking" ? 11 : 23;
-  const mouthRatio = talking
-    ? 0.03 + mouthLevel * 0.16
+  const mouthHeight = talking
+    ? (0.03 + mouthLevel * 0.16) * 100
     : openMouth
-      ? 0.12
+      ? 12
       : dot
-        ? 1
-        : 0.034;
+        ? mouthWidth
+        : 3.4;
+  const mouthVisible = openMouth || (!smile && expression !== "sad");
 
   return (
     <div className={styles.root} data-testid="mochi-face" data-expression={expression}>
@@ -120,8 +124,8 @@ export function MochiFace({
                 transform: `translate(-50%, -50%) rotate(${rotation}deg)`,
               }}
             >
-              {smile ? (
-                <svg className={styles.smileEye} viewBox="0 0 100 48" aria-hidden="true">
+              {smile && !(blink && !previewFace) ? (
+                <svg className={styles.smileEye} data-testid="smile-eye" viewBox="0 0 100 48" aria-hidden="true">
                   <path
                     d="M12 20 Q50 -19 88 20"
                     fill="none"
@@ -137,7 +141,7 @@ export function MochiFace({
           );
         })}
 
-        {openMouth && !smile && expression !== "sad" && (
+        {mouthVisible && (
           <div
             data-testid="mouth"
             className={styles.mouth}
@@ -145,10 +149,10 @@ export function MochiFace({
               left: `${50 + (expression === "thinking" || expression === "confused" ? 9 : 0)}%`,
               top: "76%",
               width: `${mouthWidth}%`,
-              height: `${(mouthWidth * mouthRatio) / 0.63}%`,
+              height: `${mouthHeight / 0.63}%`,
             }}
           >
-            {mouthRatio > 0.065 && <span className={styles.hole} />}
+            {openMouth && mouthHeight > 6.5 && <span className={styles.hole} />}
           </div>
         )}
 
@@ -160,10 +164,10 @@ export function MochiFace({
             aria-hidden="true"
           >
             <path
-              d={smile ? "M8 14 Q50 44 92 14" : "M8 30 Q50 2 92 30"}
+              d={smile ? "M8 16 Q50 48 92 16" : "M8 16 Q50 -18 92 16"}
               fill="none"
               stroke="#cafff4"
-              strokeWidth="7"
+              strokeWidth="13.3"
               strokeLinecap="round"
             />
           </svg>

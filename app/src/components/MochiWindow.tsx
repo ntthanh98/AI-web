@@ -108,7 +108,7 @@ export function MochiWindow({
       ) : (
         <>
           <header className={styles.titlebar}>
-            <span className={styles.brand}>Đào · {t("app.version")}</span>
+            <span className={styles.brand}>Đào</span>
             <div className={styles.windowButtons}>
               <button
                 type="button"
@@ -165,6 +165,12 @@ export function MochiWindow({
                     actions.finishTalk();
                   }
                 }}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    actions.talk();
+                  }
+                }}
               >
                 {t(talkLabelKey(state))}
               </button>
@@ -182,7 +188,7 @@ export function MochiWindow({
 
               <button
                 type="button"
-                className={`${styles.neonButton} ${styles.iconButton}`}
+                className={`${styles.neonButton} ${styles.iconButton} ${styles.gear}`}
                 aria-expanded={state.settingsOpen}
                 aria-label={t("settings.title")}
                 onClick={() => actions.setSettings(!state.settingsOpen)}
