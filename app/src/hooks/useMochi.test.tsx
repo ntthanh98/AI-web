@@ -12,7 +12,7 @@ describe("useMochi", () => {
   });
 
   it("walks through a spoken answer", () => {
-    const { result } = renderHook(() => useMochi("vi"));
+    const { result } = renderHook(() => useMochi());
     expect(result.current.state.phase).toBe("idle");
 
     act(() => result.current.actions.talk());
@@ -26,7 +26,7 @@ describe("useMochi", () => {
   });
 
   it("restarts and clears the mouth when talk is pressed while speaking", () => {
-    const { result } = renderHook(() => useMochi("vi"));
+    const { result } = renderHook(() => useMochi());
     act(() => result.current.actions.talk());
     act(() => {
       vi.advanceTimersByTime(3400);
@@ -37,7 +37,7 @@ describe("useMochi", () => {
   });
 
   it("aborts back to idle", () => {
-    const { result } = renderHook(() => useMochi("vi"));
+    const { result } = renderHook(() => useMochi());
     act(() => result.current.actions.talk());
     act(() => result.current.actions.abort());
     expect(result.current.state.phase).toBe("idle");
@@ -45,7 +45,7 @@ describe("useMochi", () => {
   });
 
   it("submits typed text and ignores blank input", () => {
-    const { result } = renderHook(() => useMochi("vi"));
+    const { result } = renderHook(() => useMochi());
     act(() => result.current.actions.submitText("   "));
     expect(result.current.state.phase).toBe("idle");
 
@@ -54,7 +54,7 @@ describe("useMochi", () => {
   });
 
   it("simulates disconnection and retry", () => {
-    const { result } = renderHook(() => useMochi("vi"));
+    const { result } = renderHook(() => useMochi());
     act(() => result.current.actions.setConnection("offline"));
     expect(result.current.state.phase).toBe("offline");
     act(() => result.current.actions.retry());
@@ -63,7 +63,7 @@ describe("useMochi", () => {
   });
 
   it("opens settings and closes the input", () => {
-    const { result } = renderHook(() => useMochi("vi"));
+    const { result } = renderHook(() => useMochi());
     act(() => result.current.actions.openInput(true));
     act(() => result.current.actions.toggleSettings());
     expect(result.current.state.settingsOpen).toBe(true);

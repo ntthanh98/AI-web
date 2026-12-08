@@ -5,8 +5,8 @@ import { useI18n } from "./i18n";
 import { DOCS_URL } from "./links";
 
 export default function App() {
-  const { locale, setLocale, t } = useI18n();
-  const mochi = useMochi(locale);
+  const { t } = useI18n();
+  const mochi = useMochi();
 
   return (
     <main className={styles.stage}>
@@ -18,7 +18,7 @@ export default function App() {
       </header>
 
       <div className={styles.center}>
-        <MochiWindow mochi={mochi} t={t} locale={locale} setLocale={setLocale} />
+        <MochiWindow mochi={mochi} t={t} />
       </div>
 
       <p className={styles.note}>{t("shell.note")}</p>

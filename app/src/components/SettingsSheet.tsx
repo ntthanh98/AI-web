@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { Mochi } from "../hooks/useMochi";
-import { LOCALES } from "../i18n";
 import { APP_VERSION, DOCS_URL, REPO_URL } from "../links";
-import type { Locale } from "../machine/types";
 import { FaceGallery } from "./FaceGallery";
 import styles from "./SettingsSheet.module.css";
 
@@ -11,14 +9,10 @@ type Tab = "display" | "conversation" | "face" | "about";
 export function SettingsSheet({
   mochi,
   t,
-  locale,
-  setLocale,
   onClose,
 }: {
   mochi: Mochi;
   t: (key: string) => string;
-  locale: Locale;
-  setLocale: (locale: Locale) => void;
   onClose: () => void;
 }) {
   const [tab, setTab] = useState<Tab>("display");
@@ -77,19 +71,7 @@ export function SettingsSheet({
           <>
             <div className={styles.row}>
               <span>{t("settings.language")}</span>
-              <div className={styles.group}>
-                {LOCALES.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className={`${styles.button} ${styles.option}`}
-                    aria-pressed={locale === item.id}
-                    onClick={() => setLocale(item.id)}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
+              <span className={styles.value}>{t("settings.languageValue")}</span>
             </div>
 
             <div className={styles.row}>
@@ -145,7 +127,7 @@ export function SettingsSheet({
                   aria-pressed={state.connection === "online"}
                   onClick={() => actions.setConnection("online")}
                 >
-                  Online
+                  {t("settings.onlineState")}
                 </button>
                 <button
                   type="button"
@@ -153,7 +135,7 @@ export function SettingsSheet({
                   aria-pressed={state.connection === "offline"}
                   onClick={() => actions.setConnection("offline")}
                 >
-                  Offline
+                  {t("settings.offlineState")}
                 </button>
               </div>
             </div>

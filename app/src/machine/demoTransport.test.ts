@@ -15,7 +15,7 @@ describe("demo transport", () => {
 
   it("runs the whole listening → thinking → speaking → idle cycle", () => {
     const events: TransportEvent[] = [];
-    const transport = createDemoTransport({ locale: "vi", speed: "normal" });
+    const transport = createDemoTransport({ speed: "normal" });
     transport.on((e) => events.push(e));
 
     transport.startListening();
@@ -35,7 +35,7 @@ describe("demo transport", () => {
 
   it("restarts without leaving a stale cycle behind", () => {
     const events: TransportEvent[] = [];
-    const transport = createDemoTransport({ locale: "vi", speed: "normal" });
+    const transport = createDemoTransport({ speed: "normal" });
     transport.on((e) => events.push(e));
 
     transport.startListening();
@@ -50,7 +50,7 @@ describe("demo transport", () => {
 
   it("ignores empty text", () => {
     const events: TransportEvent[] = [];
-    const transport = createDemoTransport({ locale: "vi", speed: "normal" });
+    const transport = createDemoTransport({ speed: "normal" });
     transport.on((e) => events.push(e));
 
     transport.sendText("   ");
@@ -58,21 +58,23 @@ describe("demo transport", () => {
     expect(events).toEqual([]);
   });
 
-  it("answers typed text in the active locale", () => {
+  it("answers typed text in Vietnamese", () => {
     const events: TransportEvent[] = [];
-    const transport = createDemoTransport({ locale: "en", speed: "normal" });
+    const transport = createDemoTransport({ speed: "normal" });
     transport.on((e) => events.push(e));
 
-    transport.sendText("hello");
+    transport.sendText("xin chào");
     vi.advanceTimersByTime(700);
     expect(phases(events)).toEqual(["thinking", "speaking"]);
     const caption = events.find((e) => e.type === "caption");
-    expect(caption && caption.type === "caption" ? caption.caption : "").toMatch(/Đào|Hi|Hello/);
+    const text = caption && caption.type === "caption" ? caption.caption : "";
+    expect(text).toMatch(/Chào|Đào/);
+    expect(/[\u4e00-\u9fff]/.test(text)).toBe(false);
   });
 
   it("aborts and stops the cycle", () => {
     const events: TransportEvent[] = [];
-    const transport = createDemoTransport({ locale: "vi", speed: "normal" });
+    const transport = createDemoTransport({ speed: "normal" });
     transport.on((e) => events.push(e));
 
     transport.startListening();
@@ -83,7 +85,7 @@ describe("demo transport", () => {
 
   it("speeds up in fast mode", () => {
     const events: TransportEvent[] = [];
-    const transport = createDemoTransport({ locale: "vi", speed: "fast" });
+    const transport = createDemoTransport({ speed: "fast" });
     transport.on((e) => events.push(e));
 
     transport.startListening();
@@ -93,7 +95,7 @@ describe("demo transport", () => {
 
   it("stops emitting after dispose", () => {
     const events: TransportEvent[] = [];
-    const transport = createDemoTransport({ locale: "vi", speed: "normal" });
+    const transport = createDemoTransport({ speed: "normal" });
     transport.on((e) => events.push(e));
 
     transport.startListening();

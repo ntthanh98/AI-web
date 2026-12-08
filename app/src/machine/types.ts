@@ -1,5 +1,3 @@
-export type Locale = "vi" | "en" | "zh";
-
 export type Phase = "idle" | "listening" | "thinking" | "speaking" | "offline";
 
 export type Face =

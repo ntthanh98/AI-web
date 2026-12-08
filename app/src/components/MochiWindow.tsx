@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import type { Mochi } from "../hooks/useMochi";
 import { talkLabelKey } from "../machine/machine";
 import { statusKey } from "../machine/status";
-import type { Locale } from "../machine/types";
 import { MiniMode } from "./MiniMode";
 import { MochiFace } from "./MochiFace";
 import { SettingsSheet } from "./SettingsSheet";
@@ -12,13 +11,9 @@ import styles from "./MochiWindow.module.css";
 export function MochiWindow({
   mochi,
   t,
-  locale,
-  setLocale,
 }: {
   mochi: Mochi;
   t: (key: string) => string;
-  locale: Locale;
-  setLocale: (locale: Locale) => void;
 }) {
   const { state, actions } = mochi;
   const [closed, setClosed] = useState(false);
@@ -210,8 +205,6 @@ export function MochiWindow({
             <SettingsSheet
               mochi={mochi}
               t={t}
-              locale={locale}
-              setLocale={setLocale}
               onClose={() => actions.setSettings(false)}
             />
           )}

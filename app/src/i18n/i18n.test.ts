@@ -1,50 +1,29 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { dicts } from "./index";
-import { readLocale, writeLocale } from "./storage";
-import { vi as viDict } from "./vi";
+import { renderHook } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { translate, useI18n } from "./index";
+import { vi } from "./vi";
 
-describe("dictionaries", () => {
-  it("cover every key in all three languages", () => {
-    const keys = Object.keys(viDict);
-    for (const locale of ["en", "zh"] as const) {
-      expect(new Set(Object.keys(dicts[locale]))).toEqual(new Set(keys));
-    }
-  });
-
+describe("Vietnamese dictionary", () => {
   it("has no empty strings", () => {
-    for (const locale of ["vi", "en", "zh"] as const) {
-      for (const [key, value] of Object.entries(dicts[locale])) {
-        expect(value.trim(), `${locale}:${key}`).not.toBe("");
-      }
+    for (const [key, value] of Object.entries(vi)) {
+      expect(value.trim(), key).not.toBe("");
     }
   });
-});
 
-describe("locale storage", () => {
-  afterEach(() => {
-    vi.restoreAllMocks();
-    localStorage.clear();
+  it("has no Chinese characters anywhere", () => {
+    for (const [key, value] of Object.entries(vi)) {
+      expect(/[\u4e00-\u9fff]/.test(value), key).toBe(false);
+    }
   });
 
-  it("defaults to Vietnamese", () => {
-    expect(readLocale()).toBe("vi");
+  it("translates known keys and falls back to the key", () => {
+    expect(translate("status.idle")).toBe("Sẵn sàng");
+    expect(translate("nope.missing")).toBe("nope.missing");
   });
 
-  it("round-trips a supported locale", () => {
-    writeLocale("zh");
-    expect(readLocale()).toBe("zh");
-  });
-
-  it("ignores unsupported values", () => {
-    localStorage.setItem("mochi.locale", "fr");
-    expect(readLocale()).toBe("vi");
-  });
-
-  it("survives blocked localStorage", () => {
-    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
-      throw new Error("blocked");
-    });
-    expect(readLocale()).toBe("vi");
-    expect(() => writeLocale("en")).not.toThrow();
+  it("marks the document as Vietnamese", () => {
+    const { result } = renderHook(() => useI18n());
+    expect(result.current.t("status.idle")).toBe("Sẵn sàng");
+    expect(document.documentElement.lang).toBe("vi");
   });
 });

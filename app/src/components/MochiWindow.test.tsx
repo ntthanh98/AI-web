@@ -2,23 +2,15 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useMochi } from "../hooks/useMochi";
 import { translate } from "../i18n";
-import type { Locale } from "../machine/types";
 import { MochiWindow } from "./MochiWindow";
 
-function Harness({ locale = "vi" as Locale }: { locale?: Locale }) {
-  const mochi = useMochi(locale);
-  return (
-    <MochiWindow
-      mochi={mochi}
-      t={(key) => translate(locale, key)}
-      locale={locale}
-      setLocale={() => undefined}
-    />
-  );
+function Harness() {
+  const mochi = useMochi();
+  return <MochiWindow mochi={mochi} t={translate} />;
 }
 
 const talk = () => {
-  const button = screen.getByRole("button", { name: /Bấm để nói|Tap to talk/ });
+  const button = screen.getByRole("button", { name: "Bấm để nói" });
   fireEvent.pointerDown(button);
   fireEvent.pointerUp(button);
 };
@@ -73,13 +65,6 @@ describe("MochiWindow", () => {
     fireEvent.change(input, { target: { value: "xin chào" } });
     fireEvent.submit(input.closest("form")!);
     expect(screen.getByText("Đang suy nghĩ…")).toBeInTheDocument();
-  });
-
-  it("speaks English when the locale is English", () => {
-    render(<Harness locale="en" />);
-    expect(screen.getByRole("button", { name: "Tap to talk" })).toBeInTheDocument();
-    talk();
-    expect(screen.getByText("Listening…")).toBeInTheDocument();
   });
 
   it("switches to mini mode and back", () => {

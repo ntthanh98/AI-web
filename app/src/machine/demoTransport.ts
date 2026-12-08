@@ -10,7 +10,6 @@ const THINKING_MS = 1200;
 const TEXT_THINKING_MS = 700;
 
 export function createDemoTransport({
-  locale,
   speed,
   rng = Math.random,
 }: DemoTransportOptions): AssistantTransport {
@@ -36,7 +35,7 @@ export function createDemoTransport({
   };
 
   const speak = (text: string) => {
-    const caption = clampCaption(pickReply(locale, text, rng));
+    const caption = clampCaption(pickReply(text, rng));
     emit({ type: "caption", caption });
     emit({ type: "emotion", emotion: randomEmotion(rng) });
     emit({ type: "phase", phase: "speaking" });

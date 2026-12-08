@@ -38,12 +38,13 @@ describe("App shell", () => {
     expect(screen.getByText("Đang nói")).toBeInTheDocument();
   });
 
-  it("switches language from settings and keeps the page lang in sync", () => {
+  it("stays Vietnamese with no language switcher", () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "Cài đặt" }));
-    fireEvent.click(screen.getByRole("button", { name: "English" }));
+    expect(document.documentElement.lang).toBe("vi");
 
-    expect(screen.getByRole("button", { name: "Tap to talk" })).toBeInTheDocument();
-    expect(document.documentElement.lang).toBe("en");
+    fireEvent.click(screen.getByRole("button", { name: "Cài đặt" }));
+    expect(screen.getByText("Tiếng Việt")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "English" })).toBeNull();
+    expect(screen.queryByText("简体中文")).toBeNull();
   });
 });

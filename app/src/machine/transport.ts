@@ -15,7 +15,6 @@ export interface AssistantTransport {
 }
 
 export interface DemoTransportOptions {
-  locale: "vi" | "en" | "zh";
   speed: Speed;
   rng?: () => number;
 }

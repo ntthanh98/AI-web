@@ -2,10 +2,10 @@ import { useCallback, useEffect, useMemo, useReducer, useRef } from "react";
 import { createDemoTransport } from "../machine/demoTransport";
 import { initialState, reducer } from "../machine/machine";
 import type { AssistantTransport } from "../machine/transport";
-import type { Connection, Face, Locale, Speed } from "../machine/types";
+import type { Connection, Face, Speed } from "../machine/types";
 import { useReducedMotion } from "./useReducedMotion";
 
-export function useMochi(locale: Locale) {
+export function useMochi() {
   const [state, dispatch] = useReducer(reducer, initialState);
   const reducedMotion = useReducedMotion();
   const transport = useRef<AssistantTransport | null>(null);
@@ -13,7 +13,7 @@ export function useMochi(locale: Locale) {
   connection.current = state.connection;
 
   useEffect(() => {
-    const demo = createDemoTransport({ locale, speed: state.speed });
+    const demo = createDemoTransport({ speed: state.speed });
     transport.current = demo;
     const off = demo.on((event) => {
       if (event.type === "phase") dispatch({ type: "set_phase", phase: event.phase });
@@ -25,7 +25,7 @@ export function useMochi(locale: Locale) {
       demo.dispose();
       transport.current = null;
     };
-  }, [locale, state.speed]);
+  }, [state.speed]);
 
   useEffect(() => {
     dispatch({ type: "set_reducing_motion", on: reducedMotion });
